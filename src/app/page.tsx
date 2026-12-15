@@ -317,17 +317,12 @@ export default function HomePage() {
       {/* คลาสล่าสุดที่กำลังจะมาถึง */}
       <Reveal>
         <UpcomingClass
-          subtitle="WIN Year-End Reunion · ปิดปีให้พร้อม เริ่มปีใหม่ให้เห็นทางโต"
-          image="/images/year-end-reunion.webp"
-          imageAlt="WIN YEAR-END REUNION — สัมมนา 1 วัน เฉพาะนักเรียนเก่า วันเสาร์ที่ 12 ธันวาคม 2569"
-          imageContain
-          dateLabel="วันเสาร์ที่ 12 ธันวาคม 2569"
-          dayLabel="12"
-          monthLabel="ธ.ค."
-          dateCaption="วันงาน"
-          seatNote="สิทธิ์เข้าร่วมเฉพาะนักเรียนเก่า"
-          ctaText="สมัครเข้าร่วม · ติดต่อ Line"
-          bannerHref="/year-end-reunion"
+          image="/images/KVIBF2.webp"
+          imageAlt="คลาส Inside Business Finance รอบ 16 มกราคม 2570"
+          dateLabel="16 มกราคม 2570"
+          dayLabel="16"
+          monthLabel="ม.ค."
+          bannerHref="/inside-business-finance"
           lineUrl={LINE_URL}
         />
       </Reveal>
