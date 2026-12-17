@@ -71,13 +71,6 @@ export default function HomePage() {
           image: "/images/KVIBF2.webp",
           href: "/inside-business-finance",
         },
-        {
-          title: "WIN Year-End Reunion",
-          subtitle: "อัปเดตภาษี เตรียมบัญชีเพื่อปิดงบ วางแผนเงินปีหน้า",
-          image: "/images/year-end-reunion.webp",
-          imageContain: true,
-          href: "/year-end-reunion",
-        },
       ],
     },
     {
