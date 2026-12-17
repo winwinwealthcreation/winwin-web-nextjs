@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import HeroSpotlight from "@/components/sections/HeroSpotlight";
 import LandingHero from "@/components/landing/LandingHero";
 import LandingAbout from "@/components/landing/LandingAbout";
@@ -10,10 +11,14 @@ import FAQAccordion from "@/components/ui/FAQAccordion";
 import LandingCTA from "@/components/landing/LandingCTA";
 import Reveal from "@/components/ui/Reveal";
 import { landingData } from "@/data/landing";
+import { SITE_DESCRIPTION, SITE_TITLE, siteOpenGraph } from "@/lib/site-metadata";
 // import { bucBeforeAfterRows } from "@/data/bank-uncensored"; // ซ่อนไว้ก่อน (Transformation)
 
-export const metadata = {
-  title: "WinWin Consult - ออกแบบโครงสร้างทางการเงินสำหรับเจ้าของธุรกิจ | Scale Up With Win",
+export const metadata: Metadata = {
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { ...siteOpenGraph, url: "/" },
 };
 
 export default function HomePage() {

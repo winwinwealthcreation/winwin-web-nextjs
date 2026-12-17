@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import { Prompt } from "next/font/google";
 import "./globals.css";
 import SiteShell from "@/components/layout/SiteShell";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_OG_IMAGE,
+  SITE_TITLE,
+  SITE_URL,
+  siteOpenGraph,
+} from "@/lib/site-metadata";
 
 const prompt = Prompt({
   subsets: ["thai", "latin"],
@@ -12,12 +20,12 @@ const prompt = Prompt({
 
 export const metadata: Metadata = {
   title: {
-    default: "WinWin Consult - ออกแบบโครงสร้างทางการเงินสำหรับเจ้าของธุรกิจ",
+    default: SITE_TITLE,
     template: "%s | WinWin Wealth",
   },
-  description:
-    "WinWin Consult ที่ปรึกษาการเงินธุรกิจสำหรับเจ้าของกิจการ SME โดยวิน กวินทร์รัศม์ นิธิกรภาคย์ — วางโครงสร้างการเงิน ยื่นขอสินเชื่อธนาคารให้ผ่านง่ายขึ้น และเทคนิคสร้างธุรกิจโดยไม่ใช้เงินตัวเอง",
+  description: SITE_DESCRIPTION,
   keywords: [
+    "Scale Up With Win",
     "ที่ปรึกษาการเงินธุรกิจ",
     "ที่ปรึกษาการเงิน SME",
     "วางแผนการเงินธุรกิจ",
@@ -31,26 +39,14 @@ export const metadata: Metadata = {
     "วิน วิน เวลธ์",
     "วิน กวินทร์รัศม์",
   ],
-  metadataBase: new URL("https://www.winwinwealth.co"),
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "th_TH",
-    url: "https://www.winwinwealth.co",
-    siteName: "WinWin Wealth Creation",
-    title: "WinWin Consult - ออกแบบโครงสร้างทางการเงินสำหรับเจ้าของธุรกิจ",
-    description:
-      "ที่ปรึกษาการเงินธุรกิจ SME — วางโครงสร้างการเงิน ยื่นขอสินเชื่อให้ผ่านง่ายขึ้น สร้างธุรกิจโดยไม่ใช้เงินตัวเอง",
-    images: [{ url: "/images/winwinlogo.webp" }],
-  },
+  metadataBase: new URL(SITE_URL),
+  // canonical + og:url อยู่ใน app/page.tsx — ถ้าใส่ตรงนี้ทุกหน้าย่อยจะชี้กลับหน้าแรก
+  openGraph: siteOpenGraph,
   twitter: {
     card: "summary_large_image",
-    title: "WinWin Consult - ออกแบบโครงสร้างทางการเงินสำหรับเจ้าของธุรกิจ",
-    description:
-      "ที่ปรึกษาการเงินธุรกิจ SME — วางโครงสร้างการเงิน ยื่นขอสินเชื่อให้ผ่านง่ายขึ้น สร้างธุรกิจโดยไม่ใช้เงินตัวเอง",
-    images: ["/images/winwinlogo.webp"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SITE_OG_IMAGE],
   },
   icons: {
     icon: "/favicon.png",
@@ -63,14 +59,15 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.winwinwealth.co/#organization",
-      name: "WinWin Consult",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      alternateName: "WinWin Consult",
       legalName: "บริษัท วิน วิน เวลธ์ ครีเอชั่น จำกัด",
-      url: "https://www.winwinwealth.co",
-      logo: "https://www.winwinwealth.co/images/winwinlogo.webp",
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/winwinlogo.webp`,
       description:
         "ที่ปรึกษาการเงินธุรกิจสำหรับเจ้าของกิจการ SME — วางโครงสร้างการเงิน ยื่นขอสินเชื่อธนาคาร และสร้างธุรกิจโดยไม่ใช้เงินตัวเอง",
-      founder: { "@id": "https://www.winwinwealth.co/#founder" },
+      founder: { "@id": `${SITE_URL}/#founder` },
       sameAs: [
         "https://www.facebook.com/consultantwinwin",
         "https://www.instagram.com/winwin_consult/",
@@ -80,18 +77,18 @@ const jsonLd = {
     },
     {
       "@type": "Person",
-      "@id": "https://www.winwinwealth.co/#founder",
+      "@id": `${SITE_URL}/#founder`,
       name: "วิน กวินทร์รัศม์ นิธิกรภาคย์",
       jobTitle: "ที่ปรึกษาการเงินธุรกิจ / ออกแบบโครงสร้างการเงิน",
-      worksFor: { "@id": "https://www.winwinwealth.co/#organization" },
+      worksFor: { "@id": `${SITE_URL}/#organization` },
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.winwinwealth.co/#website",
-      url: "https://www.winwinwealth.co",
-      name: "WinWin Consult",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
       inLanguage: "th-TH",
-      publisher: { "@id": "https://www.winwinwealth.co/#organization" },
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
 };
