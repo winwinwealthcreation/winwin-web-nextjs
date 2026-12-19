@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import FAQAccordion from "@/components/ui/FAQAccordion";
-import PaymentChannels from "@/components/sections/PaymentChannels";
 import ContactCTA from "@/components/sections/ContactCTA";
 import HeroSlider from "@/components/ui/HeroSlider";
 
@@ -20,7 +19,7 @@ export default function BankUncensoredPage() {
     { question: "ถ้ายังไม่เคยกู้เลย เรียนได้ไหม?", answer: "ได้ค่ะ คลาสนี้เหมาะมากสำหรับคนที่ \"กำลังจะกู้ครั้งแรก\" เพราะจะทำให้คุณเตรียมตัวถูกตั้งแต่แรก" },
     { question: "Insider Community เข้าได้นานแค่ไหน?", answer: "เข้าได้ตลอดชีพค่ะ ตราบใดที่ Bank Uncensored ยังเปิดดำเนินการ" },
     { question: "ใช้ใบเสร็จลดหย่อนภาษีได้ไหม?", answer: "ออกใบเสร็จในนามบริษัทได้ค่ะ สามารถนำไปลงค่าใช้จ่ายในงบของบริษัทได้ตามปกติ" },
-    { question: "ชำระเงินยังไง?", answer: "โอนผ่านบัญชีธนาคาร / สแกน QR Code / หรือชำระผ่านบัตรเครดิต หลังโอนแล้วส่งสลิปในไลน์ @WIN_WIN จะมีแอดมินยืนยันภายใน 24 ชั่วโมง" },
+    { question: "ชำระเงินยังไง?", answer: "โอนผ่านบัญชีธนาคาร หรือสแกน QR Code หลังโอนแล้วส่งสลิปในไลน์ @WIN_WIN จะมีแอดมินยืนยันภายใน 24 ชั่วโมง" },
     { question: "คลาสนี้รับประกันว่าเรียนแล้วกู้ผ่านไหม?", answer: "ไม่ค่ะ และวินไม่เคยรับประกันแบบนั้น แต่สิ่งที่คลาสนี้รับประกันได้คือ คุณจะเข้าใจมุมมองของธนาคาร และรู้ว่าตัวเองอยู่ตรงไหน" },
     { question: "ติดเครดิตบูโรเรียนได้ไหม? จะกู้ผ่านไหม?", answer: "เรียนได้แน่นอนค่ะ แต่ \"กู้ผ่าน\" ต้องดูเป็นเคสๆ ไป คลาสนี้แยก 4 Case ของการติดบูโรให้คุณเห็น พร้อม 4 ทางที่ยังมีโอกาสกู้ได้" },
   ];
@@ -625,7 +624,7 @@ export default function BankUncensoredPage() {
                 <p className="text-gray-400 text-base mt-1">บาท</p>
                 <p className="text-gray-600 text-sm line-through mt-2">ราคาเต็ม 15,900 บาท</p>
               </div>
-              <a href="/checkout" className="mt-5 block w-full py-4 bg-[#00B900] hover:bg-[#00d100] text-white font-bold rounded-xl transition-all hover:scale-105 shadow-lg animate-glass-shine relative overflow-hidden">
+              <a href="https://page.line.me/591xftzn?openQrModal=true" target="_blank" rel="noopener noreferrer" className="mt-5 block w-full py-4 bg-[#00B900] hover:bg-[#00d100] text-white font-bold rounded-xl transition-all hover:scale-105 shadow-lg animate-glass-shine relative overflow-hidden">
                 <span className="relative z-10 flex flex-col items-center gap-0.5">
                   <span className="flex items-center gap-2 text-base md:text-lg">สมัครเลย 7,900.-</span>
                   <span className="text-white/80 text-xs font-normal">จากปกติ <span className="line-through">15,900</span></span>
@@ -716,7 +715,8 @@ export default function BankUncensoredPage() {
       {/* ═══════════════════════════════════════════════════════ */}
       {/* Payment Channels */}
       {/* ═══════════════════════════════════════════════════════ */}
-      <PaymentChannels />
+      {/* PaymentChannels ซ่อนไว้ — เลิกใช้ payment gateway แล้ว สมัครผ่าน LINE
+      <PaymentChannels ctaHref="https://page.line.me/591xftzn?openQrModal=true" /> */}
 
       {/* ═══════════════════════════════════════════════════════ */}
       {/* S13: ClosingCTA */}
